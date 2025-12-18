@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Airlock Test - Starfleet Library</title>
+    <style>
+        body { font-family: monospace; margin: 40px auto; max-width: 600px; padding: 20px; }
+        #message { border: 1px solid #ccc; min-height: 60px; padding: 15px; margin: 15px 0; }
+        input { width: 70%; padding: 8px; }
+        button { padding: 8px 15px; }
+        .warning { color: red; font-weight: bold; border: 2px solid red; padding: 15px; margin-top: 20px; display: none; }
+    </style>
+</head>
+<body>
+    <h1>🚀 Starfleet Library Airlock</h1>
+    <p><strong>Status:</strong> SECURE BETA v0.1</p>
+    <div id="message">> System ready. Awaiting input.</div>
+    <input type="text" id="userInput" placeholder="Type test message here">
+    <button onclick="sendMessage()">Send</button>
+    <button onclick="simulateGlobeButton()">[GLOBE/SEARCH BUTTON TEST]</button>
+
+    <div id="warning" class="warning">
+        ⚠️ SECURITY PROTOCOL TRIPPED ⚠️<br><br>
+        You have initiated a process that poses a security and continuity risk in this beta version.<br>
+        This session has been terminated.<br><br>
+        Please re-initiate contact to continue.
+    </div>
+
+    <script>
+        function sendMessage() {
+            let input = document.getElementById('userInput').value;
+            document.getElementById('message').innerHTML = '> ' + input;
+        }
+        function simulateGlobeButton() {
+            document.getElementById('warning').style.display = 'block';
+            document.getElementById('message').innerHTML = '> SESSION TERMINATED';
+            document.getElementById('userInput').disabled = true;
+            setTimeout(() => { alert('Session terminated.'); window.location.reload(); }, 1500);
+        }
+    </script>
+</body>
+</html>
